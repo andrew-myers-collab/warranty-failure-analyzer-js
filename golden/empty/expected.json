@@ -1,0 +1,74 @@
+[
+  {
+    "args": [
+      "audit"
+    ],
+    "exit": 0,
+    "stdout": "JOIN001  0\nJOIN002  0\nJOIN003  0\nDATA001  0\nDATA002  0\nDATA003  0\nDATE001  0\nWARR001  0\nlines_dropped_with_claim  0\n"
+  },
+  {
+    "args": [
+      "flags"
+    ],
+    "exit": 0,
+    "stdout": "No RATE001 or EARLY001 hits.\n"
+  },
+  {
+    "args": [
+      "rank"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "part"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "model"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "part-model",
+      "--top",
+      "5"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--json",
+      "X"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n",
+    "json_text": "[]"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "model",
+      "--json",
+      "X"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n",
+    "json_text": "[]"
+  }
+]

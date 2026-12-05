@@ -1,0 +1,110 @@
+[
+  {
+    "args": [
+      "audit"
+    ],
+    "exit": 1,
+    "stdout": "JOIN001  2\nJOIN002  1\nJOIN003  2\nDATA001  1\nDATA002  1\nDATA003  4\nDATE001  2\nWARR001  1\nlines_dropped_with_claim  2\nexamples JOIN001: E15/PA/2026-02-09, E02/PA/2026-01-01\nexamples JOIN002: CK\nexamples JOIN003: CX, NOPE/PA/2026-02-09\nexamples DATA001: CD\nexamples DATA002: E02/PZ/2026-02-05\nexamples DATA003: E03/PB/2026-02-06, E04/PB/2026-02-06, E05/PB/2026-02-07\nexamples DATE001: CE, CY\nexamples WARR001: CW\n"
+  },
+  {
+    "args": [
+      "flags"
+    ],
+    "exit": 1,
+    "stdout": "EARLY001  PA / ONLY  share 100%\nRATE002  PA / ONLY  note: no other model lists this part\n"
+  },
+  {
+    "args": [
+      "rank"
+    ],
+    "exit": 0,
+    "stdout": "rank  key        failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  PA / ONLY       7       21  33.33%     333.3       17.2%        54.6%\n   2  PB / ONLY       2       21   9.52%      95.2        2.7%        28.9%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "part"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  PA        7       21  33.33%     333.3       17.2%        54.6%\n   2  PB        2       21   9.52%      95.2        2.7%        28.9%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "model"
+    ],
+    "exit": 0,
+    "stdout": "rank  key   failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  ONLY       8       21  38.10%     381.0       20.8%        59.1%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "part-model",
+      "--top",
+      "5"
+    ],
+    "exit": 0,
+    "stdout": "rank  key        failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  PA / ONLY       7       21  33.33%     333.3       17.2%        54.6%\n   2  PB / ONLY       2       21   9.52%      95.2        2.7%        28.9%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--json",
+      "X"
+    ],
+    "exit": 0,
+    "stdout": "rank  key        failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  PA / ONLY       7       21  33.33%     333.3       17.2%        54.6%\n   2  PB / ONLY       2       21   9.52%      95.2        2.7%        28.9%\n",
+    "json_text": "[\r\n  {\r\n    \"rank\": 1,\r\n    \"key\": \"PA / ONLY\",\r\n    \"failed_units\": 7,\r\n    \"exposed_units\": 21,\r\n    \"rate\": 0.333333,\r\n    \"per_1000\": 333.333,\r\n    \"wilson_low\": 0.171945,\r\n    \"wilson_high\": 0.546269\r\n  },\r\n  {\r\n    \"rank\": 2,\r\n    \"key\": \"PB / ONLY\",\r\n    \"failed_units\": 2,\r\n    \"exposed_units\": 21,\r\n    \"rate\": 0.095238,\r\n    \"per_1000\": 95.238,\r\n    \"wilson_low\": 0.026518,\r\n    \"wilson_high\": 0.289146\r\n  }\r\n]"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "model",
+      "--json",
+      "X"
+    ],
+    "exit": 0,
+    "stdout": "rank  key   failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  ONLY       8       21  38.10%     381.0       20.8%        59.1%\n",
+    "json_text": "[\r\n  {\r\n    \"rank\": 1,\r\n    \"key\": \"ONLY\",\r\n    \"failed_units\": 8,\r\n    \"exposed_units\": 21,\r\n    \"rate\": 0.380952,\r\n    \"per_1000\": 380.952,\r\n    \"wilson_low\": 0.207508,\r\n    \"wilson_high\": 0.591217\r\n  }\r\n]"
+  },
+  {
+    "args": [
+      "audit",
+      "--warranty-days",
+      "10"
+    ],
+    "exit": 1,
+    "stdout": "JOIN001  2\nJOIN002  0\nJOIN003  2\nDATA001  1\nDATA002  0\nDATA003  0\nDATE001  2\nWARR001  9\nlines_dropped_with_claim  17\nexamples JOIN001: E15/PA/2026-02-09, E02/PA/2026-01-01\nexamples JOIN003: CX, NOPE/PA/2026-02-09\nexamples DATA001: CD\nexamples DATE001: CE, CY\nexamples WARR001: C1, C2, C3\n"
+  },
+  {
+    "args": [
+      "flags",
+      "--asof",
+      "2026-01-15"
+    ],
+    "exit": 1,
+    "stdout": "EARLY001  PA / ONLY  share 100%\nRATE002  PA / ONLY  note: no other model lists this part\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--top",
+      "0"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--top",
+      "-2"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n"
+  }
+]

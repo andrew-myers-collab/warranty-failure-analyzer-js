@@ -1,0 +1,83 @@
+[
+  {
+    "args": [
+      "audit"
+    ],
+    "exit": 0,
+    "stdout": "JOIN001  0\nJOIN002  0\nJOIN003  0\nDATA001  0\nDATA002  0\nDATA003  0\nDATE001  0\nWARR001  0\nlines_dropped_with_claim  0\n"
+  },
+  {
+    "args": [
+      "flags"
+    ],
+    "exit": 1,
+    "stdout": "EARLY001  P / B  share 100%\nRATE001  Q / A  rate 5.66%  ref 0.00%  wilson low 2.6%\nRATE001  R / B  rate 7.41%  ref 0.00%  wilson low 3.8%\nEARLY001  R / B  share 62%\n"
+  },
+  {
+    "args": [
+      "rank"
+    ],
+    "exit": 0,
+    "stdout": "rank  key    failed  exposed   rate  per_1000  wilson_low  wilson_high\n   1  P / B      10      108  9.26%      92.6        5.1%        16.2%\n   2  R / B       8      108  7.41%      74.1        3.8%        13.9%\n   3  Q / A       6      106  5.66%      56.6        2.6%        11.8%\n   4  P / A       5      106  4.72%      47.2        2.0%        10.6%\n   5  Q / B       0      108  0.00%       0.0        0.0%         3.4%\n   6  R / A       0      106  0.00%       0.0        0.0%         3.5%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "part"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed   rate  per_1000  wilson_low  wilson_high\n   1  P        15      214  7.01%      70.1        4.3%        11.2%\n   2  R         8      214  3.74%      37.4        1.9%         7.2%\n   3  Q         6      214  2.80%      28.0        1.3%         6.0%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "model"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  B        18      108  16.67%     166.7       10.8%        24.8%\n   2  A        11      106  10.38%     103.8        5.9%        17.6%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "part-model",
+      "--top",
+      "5"
+    ],
+    "exit": 0,
+    "stdout": "rank  key    failed  exposed   rate  per_1000  wilson_low  wilson_high\n   1  P / B      10      108  9.26%      92.6        5.1%        16.2%\n   2  R / B       8      108  7.41%      74.1        3.8%        13.9%\n   3  Q / A       6      106  5.66%      56.6        2.6%        11.8%\n   4  P / A       5      106  4.72%      47.2        2.0%        10.6%\n   5  Q / B       0      108  0.00%       0.0        0.0%         3.4%\n"
+  },
+  {
+    "args": [
+      "rank",
+      "--json",
+      "X"
+    ],
+    "exit": 0,
+    "stdout": "rank  key    failed  exposed   rate  per_1000  wilson_low  wilson_high\n   1  P / B      10      108  9.26%      92.6        5.1%        16.2%\n   2  R / B       8      108  7.41%      74.1        3.8%        13.9%\n   3  Q / A       6      106  5.66%      56.6        2.6%        11.8%\n   4  P / A       5      106  4.72%      47.2        2.0%        10.6%\n   5  Q / B       0      108  0.00%       0.0        0.0%         3.4%\n   6  R / A       0      106  0.00%       0.0        0.0%         3.5%\n",
+    "json_text": "[\r\n  {\r\n    \"rank\": 1,\r\n    \"key\": \"P / B\",\r\n    \"failed_units\": 10,\r\n    \"exposed_units\": 108,\r\n    \"rate\": 0.092593,\r\n    \"per_1000\": 92.593,\r\n    \"wilson_low\": 0.051073,\r\n    \"wilson_high\": 0.1621\r\n  },\r\n  {\r\n    \"rank\": 2,\r\n    \"key\": \"R / B\",\r\n    \"failed_units\": 8,\r\n    \"exposed_units\": 108,\r\n    \"rate\": 0.074074,\r\n    \"per_1000\": 74.074,\r\n    \"wilson_low\": 0.03801,\r\n    \"wilson_high\": 0.139398\r\n  },\r\n  {\r\n    \"rank\": 3,\r\n    \"key\": \"Q / A\",\r\n    \"failed_units\": 6,\r\n    \"exposed_units\": 106,\r\n    \"rate\": 0.056604,\r\n    \"per_1000\": 56.604,\r\n    \"wilson_low\": 0.026197,\r\n    \"wilson_high\": 0.118025\r\n  },\r\n  {\r\n    \"rank\": 4,\r\n    \"key\": \"P / A\",\r\n    \"failed_units\": 5,\r\n    \"exposed_units\": 106,\r\n    \"rate\": 0.04717,\r\n    \"per_1000\": 47.17,\r\n    \"wilson_low\": 0.020314,\r\n    \"wilson_high\": 0.1057\r\n  },\r\n  {\r\n    \"rank\": 5,\r\n    \"key\": \"Q / B\",\r\n    \"failed_units\": 0,\r\n    \"exposed_units\": 108,\r\n    \"rate\": 0.0,\r\n    \"per_1000\": 0.0,\r\n    \"wilson_low\": 0.0,\r\n    \"wilson_high\": 0.034349\r\n  },\r\n  {\r\n    \"rank\": 6,\r\n    \"key\": \"R / A\",\r\n    \"failed_units\": 0,\r\n    \"exposed_units\": 106,\r\n    \"rate\": 0.0,\r\n    \"per_1000\": 0.0,\r\n    \"wilson_low\": 0.0,\r\n    \"wilson_high\": 0.034974\r\n  }\r\n]"
+  },
+  {
+    "args": [
+      "rank",
+      "--by",
+      "model",
+      "--json",
+      "X"
+    ],
+    "exit": 0,
+    "stdout": "rank  key  failed  exposed    rate  per_1000  wilson_low  wilson_high\n   1  B        18      108  16.67%     166.7       10.8%        24.8%\n   2  A        11      106  10.38%     103.8        5.9%        17.6%\n",
+    "json_text": "[\r\n  {\r\n    \"rank\": 1,\r\n    \"key\": \"B\",\r\n    \"failed_units\": 18,\r\n    \"exposed_units\": 108,\r\n    \"rate\": 0.166667,\r\n    \"per_1000\": 166.667,\r\n    \"wilson_low\": 0.108104,\r\n    \"wilson_high\": 0.248129\r\n  },\r\n  {\r\n    \"rank\": 2,\r\n    \"key\": \"A\",\r\n    \"failed_units\": 11,\r\n    \"exposed_units\": 106,\r\n    \"rate\": 0.103774,\r\n    \"per_1000\": 103.774,\r\n    \"wilson_low\": 0.058939,\r\n    \"wilson_high\": 0.176323\r\n  }\r\n]"
+  },
+  {
+    "args": [
+      "flags",
+      "--warranty-days",
+      "400"
+    ],
+    "exit": 1,
+    "stdout": "EARLY001  P / B  share 100%\nRATE001  Q / A  rate 5.66%  ref 0.00%  wilson low 2.6%\nRATE001  R / B  rate 7.41%  ref 0.00%  wilson low 3.8%\nEARLY001  R / B  share 62%\n"
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "input": [
+    {
+      "name": "missing file",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "audit",
+        "--dir",
+        "@DIR"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "ERROR missing file claims.csv\n"
+    },
+    {
+      "name": "missing column",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial\nC1,S1\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "audit",
+        "--dir",
+        "@DIR"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA001 claims.csv claim_date\n"
+    },
+    {
+      "name": "empty file",
+      "files": {
+        "shipments.csv": "",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-03-01\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "rank",
+        "--dir",
+        "@DIR"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA001 shipments.csv serial\n"
+    },
+    {
+      "name": "bad ship date",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-13-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-03-01\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "audit",
+        "--dir",
+        "@DIR"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA002 shipments.csv row 2 ship_date '2026-13-01'\n"
+    },
+    {
+      "name": "bad claim date",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-3-1\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "flags",
+        "--dir",
+        "@DIR"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA002 claims.csv row 2 claim_date '2026-3-1'\n"
+    },
+    {
+      "name": "bad repair date",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-03-01\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,\n"
+      },
+      "args": [
+        "audit",
+        "--dir",
+        "@DIR"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA002 repair_lines.csv row 2 repair_date ''\n"
+    },
+    {
+      "name": "bad asof",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-03-01\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "rank",
+        "--dir",
+        "@DIR",
+        "--asof",
+        "2026-02-30"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA002 --asof '2026-02-30'\n"
+    },
+    {
+      "name": "bad asof quote",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-03-01\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "rank",
+        "--dir",
+        "@DIR",
+        "--asof",
+        "it's"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "SCHEMA002 --asof \"it's\"\n"
+    },
+    {
+      "name": "leap day ok",
+      "files": {
+        "shipments.csv": "serial,model,ship_date\nS1,M,2026-01-01\n",
+        "model_parts.csv": "model,part\nM,P\n",
+        "claims.csv": "claim_id,serial,claim_date\nC1,S1,2026-03-01\n",
+        "repair_lines.csv": "serial,part,qty,repair_date\nS1,P,1,2026-03-05\n"
+      },
+      "args": [
+        "rank",
+        "--dir",
+        "@DIR",
+        "--asof",
+        "2024-02-29"
+      ],
+      "exit": 0,
+      "stdout": "rank  key  failed  exposed  rate  per_1000  wilson_low  wilson_high\n",
+      "stderr": ""
+    }
+  ],
+  "usage": [
+    {
+      "name": "no command",
+      "args": [],
+      "exit": 2
+    },
+    {
+      "name": "unknown command",
+      "args": [
+        "bogus",
+        "--dir",
+        "x"
+      ],
+      "exit": 2
+    },
+    {
+      "name": "no dir",
+      "args": [
+        "audit"
+      ],
+      "exit": 2
+    },
+    {
+      "name": "bad by",
+      "args": [
+        "rank",
+        "--dir",
+        "x",
+        "--by",
+        "zzz"
+      ],
+      "exit": 2
+    },
+    {
+      "name": "bad top",
+      "args": [
+        "rank",
+        "--dir",
+        "x",
+        "--top",
+        "a"
+      ],
+      "exit": 2
+    },
+    {
+      "name": "bad warranty",
+      "args": [
+        "audit",
+        "--dir",
+        "x",
+        "--warranty-days",
+        "1.5"
+      ],
+      "exit": 2
+    },
+    {
+      "name": "unknown option",
+      "args": [
+        "audit",
+        "--dir",
+        "x",
+        "--nope"
+      ],
+      "exit": 2
+    }
+  ]
+}
